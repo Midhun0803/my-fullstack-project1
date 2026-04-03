@@ -1,0 +1,74 @@
+<h2>Admin Dashboard</h2>
+
+<!-- STATISTICS -->
+
+<div class="stats">
+
+<div class="card">
+<h3>Total Users</h3>
+<p>{{stats?.totalUsers}}</p>
+</div>
+
+<div class="card">
+<h3>Total Listings</h3>
+<p>{{stats?.totalListings}}</p>
+</div>
+
+<div class="card">
+<h3>Total Bookings</h3>
+<p>{{stats?.totalBookings}}</p>
+</div>
+
+
+</div>
+
+
+<!-- RECENT BOOKINGS -->
+
+<div class="table-box">
+
+<h3>Recent Bookings</h3>
+
+<table>
+
+<thead>
+<tr>
+<th>ID</th>
+<th>User</th>
+<th>Hotel</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr *ngFor="let booking of bookings">
+
+<td>{{booking.id}}</td>
+
+<td>{{booking.userName}}</td>
+
+<td>{{booking.listingTitle}}</td>
+
+<td>
+<span class="status confirmed" *ngIf="booking.status=='CONFIRMED'">
+Confirmed
+</span>
+
+<span class="status cancelled" *ngIf="booking.status=='CANCELLED'">
+Cancelled
+</span>
+
+<span class="status pending" *ngIf="booking.status=='PENDING'">
+Pending
+</span>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>

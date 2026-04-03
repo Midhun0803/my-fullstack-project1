@@ -1,0 +1,67 @@
+<div class="bookings-container">
+
+  <h2 class="page-title">My Bookings</h2>
+
+  <div *ngIf="loading" class="loading">
+    Loading bookings...
+  </div>
+
+  <div class="booking-card" *ngFor="let booking of bookings">
+
+    <!-- IMAGE -->
+    <div class="image-box">
+      <img [src]="'http://localhost:8080/uploads/' + booking.image">
+    </div>
+
+    <!-- DETAILS -->
+    <div class="booking-details">
+
+      <h3>{{booking.listingTitle | titlecase}}</h3>
+
+      <p>
+        <strong>Check In:</strong> {{booking.checkIn | date:'dd MMM yyyy'}}
+      </p>
+
+      <p>
+        <strong>Check Out:</strong> {{booking.checkOut | date:'dd MMM yyyy'}}
+      </p>
+
+      <p class="price">
+         {{booking.totalPrice | currency:'INR'}}
+      </p>
+
+      <span class="status confirmed" *ngIf="booking.status=='CONFIRMED'">
+        Confirmed
+      </span>
+
+      <span class="status pending" *ngIf="booking.status=='PENDING'">
+        Pending
+      </span>
+
+      <span class="status cancelled" *ngIf="booking.status=='CANCELLED'">
+        Cancelled
+      </span>
+
+      <div class="buttons">
+
+<button
+*ngIf="booking.status=='CONFIRMED' && !booking.paymentDone"
+class="pay-btn"
+(click)="payNow(booking.id)">
+Pay Now
+</button>
+
+        <button
+          *ngIf="booking.status!='CANCELLED'"
+          class="cancel-btn"
+          (click)="cancelBooking(booking.id)">
+          Cancel
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,62 @@
+<div class="create-container">
+
+<div class="create-card">
+
+<h2>Create New Listing</h2>
+
+<form [formGroup]="listingForm" (ngSubmit)="submitListing()">
+
+<label>Title</label>
+<input type="text" formControlName="title">
+
+<label>Description</label>
+<textarea formControlName="description"></textarea>
+
+<label>Location</label>
+<input type="text" formControlName="location">
+
+<label>Price Per Night</label>
+<input type="number" formControlName="pricePerNight">
+
+<h3>Amenities</h3>
+
+<div class="amenities">
+
+<label class="amenity-card">
+<input type="checkbox" formControlName="wifi">
+<span class="icon">📶</span>
+<span>WiFi</span>
+</label>
+
+<label class="amenity-card">
+<input type="checkbox" formControlName="ac">
+<span class="icon">❄️</span>
+<span>AC</span>
+</label>
+
+<label class="amenity-card">
+<input type="checkbox" formControlName="pool">
+<span class="icon">🏊</span>
+<span>Pool</span>
+</label>
+
+<label class="amenity-card">
+<input type="checkbox" formControlName="parking">
+<span class="icon">🅿️</span>
+<span>Parking</span>
+</label>
+
+</div>
+
+<label>Upload Image</label>
+<input type="file" (change)="onFileSelected($event)">
+
+<button type="submit">
+Create Listing
+</button>
+
+</form>
+
+</div>
+
+</div>

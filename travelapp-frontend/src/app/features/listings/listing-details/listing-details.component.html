@@ -1,0 +1,96 @@
+<div class="details-container" *ngIf="listing">
+
+<h1 class="title">{{listing.title}}</h1>
+
+<div class="content">
+
+<!-- LEFT SIDE -->
+
+<div class="left">
+
+<img class="hero"
+[src]="'http://localhost:8080/uploads/' + listing.imageUrl">
+
+<p class="location">📍 {{listing.location}}</p>
+
+<p class="description">
+{{listing.description}}
+</p>
+
+<h2>Reviews</h2>
+
+<div *ngFor="let r of reviews" class="review">
+
+<div class="review-header">
+<strong>{{r.user?.name}}</strong>
+<span class="rating">⭐ {{r.rating}}</span>
+</div>
+
+<p>{{r.comment}}</p>
+
+</div>
+
+<!-- REVIEW FORM -->
+
+<div *ngIf="isUser()" class="review-form">
+
+<h3>Add Review</h3>
+
+<select [(ngModel)]="newReview.rating">
+
+<option value="">Rating</option>
+<option value="5">5 ⭐</option>
+<option value="4">4 ⭐</option>
+<option value="3">3 ⭐</option>
+<option value="2">2 ⭐</option>
+<option value="1">1 ⭐</option>
+
+</select>
+
+<textarea
+placeholder="Write your review"
+[(ngModel)]="newReview.comment">
+</textarea>
+
+<button (click)="submitReview()">Submit Review</button>
+
+</div>
+
+</div>
+
+<!-- RIGHT SIDE BOOKING CARD -->
+
+<div class="right">
+
+<div class="booking-card">
+
+<p class="price">
+₹ {{listing.pricePerNight}} / night
+</p>
+
+<label>Check In</label>
+
+<input
+type="date"
+[(ngModel)]="checkIn"
+[min]="today | date:'yyyy-MM-dd'"
+>
+
+<label>Check Out</label>
+
+<input
+type="date"
+[(ngModel)]="checkOut"
+>
+
+<button class="reserve-btn" (click)="book()">
+Reserve
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>

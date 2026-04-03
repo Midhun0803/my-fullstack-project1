@@ -1,0 +1,148 @@
+/* PAGE */
+
+.listings-container{
+padding:20px 30px;
+}
+
+/* TITLE */
+
+h2{
+font-size:28px;
+font-weight:600;
+margin-bottom:20px;
+}
+
+/* TABS */
+
+.tabs{
+display:flex;
+gap:12px;
+margin-bottom:25px;
+}
+
+.tabs button{
+padding:8px 20px;
+border:none;
+border-radius:8px;
+background:#f1f1f1;
+cursor:pointer;
+font-weight:500;
+font-size:14px;
+transition:0.2s;
+}
+
+.tabs button:hover{
+background:#e5e5e5;
+}
+
+.tabs button.active{
+background:#ff3b5c;
+color:white;
+}
+
+/* GRID */
+
+.listing-grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+gap:24px;
+}
+
+/* CARD */
+
+.listing-card{
+background:white;
+border-radius:14px;
+overflow:hidden;
+box-shadow:0 6px 16px rgba(0,0,0,0.08);
+transition:0.25s;
+}
+
+.listing-card:hover{
+transform:translateY(-5px);
+box-shadow:0 10px 24px rgba(0,0,0,0.15);
+}
+
+/* IMAGE */
+
+.listing-card img{
+width:100%;
+height:200px;
+object-fit:cover;
+}
+
+/* CONTENT */
+
+.listing-info{
+padding:18px;
+}
+
+.listing-info h3{
+font-size:20px;
+font-weight:600;
+margin-bottom:8px;
+}
+
+.listing-info p{
+margin:4px 0;
+font-size:14px;
+color:#555;
+}
+
+/* PRICE */
+
+.listing-info p:last-of-type{
+font-weight:600;
+color:#000;
+margin-top:8px;
+}
+
+/* BUTTONS */
+
+.actions{
+margin-top:12px;
+display:flex;
+gap:10px;
+}
+
+.actions button{
+border:none;
+padding:7px 16px;
+border-radius:6px;
+font-size:13px;
+cursor:pointer;
+font-weight:500;
+transition:0.2s;
+}
+
+/* APPROVE */
+
+.actions button:first-child{
+background:#28a745;
+color:white;
+}
+
+.actions button:first-child:hover{
+background:#218838;
+}
+
+/* REJECT */
+
+.actions button:nth-child(2){
+background:#ffc107;
+}
+
+.actions button:nth-child(2):hover{
+background:#e0a800;
+}
+
+/* DELETE */
+
+.actions button:last-child{
+background:#dc3545;
+color:white;
+}
+
+.actions button:last-child:hover{
+background:#c82333;
+}

@@ -1,0 +1,139 @@
+.details-container{
+max-width:1100px;
+margin:auto;
+padding:30px 20px;
+}
+
+.title{
+font-size:34px;
+font-weight:600;
+margin-bottom:20px;
+}
+
+/* MAIN LAYOUT */
+
+.content{
+display:flex;
+gap:40px;
+align-items:flex-start;
+}
+
+/* LEFT CONTENT */
+
+.left{
+flex:2;
+}
+
+.hero{
+width:100%;
+border-radius:12px;
+margin-bottom:15px;
+box-shadow:0 6px 16px rgba(0,0,0,0.15);
+}
+
+.location{
+color:#666;
+margin-bottom:10px;
+}
+
+.description{
+margin-bottom:30px;
+line-height:1.6;
+color:#444;
+}
+
+/* BOOKING CARD */
+
+.right{
+flex:1;
+}
+
+.booking-card{
+position:sticky;
+top:100px;
+background:white;
+padding:20px;
+border-radius:12px;
+box-shadow:0 6px 18px rgba(0,0,0,0.15);
+}
+
+.price{
+font-size:20px;
+font-weight:600;
+margin-bottom:15px;
+}
+
+.booking-card label{
+display:block;
+margin-top:10px;
+margin-bottom:5px;
+font-weight:500;
+}
+
+.booking-card input{
+width:100%;
+padding:10px;
+border-radius:6px;
+border:1px solid #ddd;
+margin-bottom:8px;
+}
+
+.reserve-btn{
+width:100%;
+padding:12px;
+background:#ff385c;
+color:white;
+border:none;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+margin-top:10px;
+}
+
+.reserve-btn:hover{
+background:#e03150;
+}
+
+/* REVIEWS */
+
+.review{
+background:#fafafa;
+padding:12px;
+border-radius:8px;
+margin-bottom:10px;
+}
+
+.review-header{
+display:flex;
+justify-content:space-between;
+margin-bottom:5px;
+}
+
+.rating{
+color:#ff9800;
+}
+
+/* REVIEW FORM */
+
+.review-form{
+margin-top:20px;
+max-width:500px;
+}
+
+.review-form textarea,
+.review-form select{
+width:100%;
+padding:10px;
+border-radius:6px;
+border:1px solid #ddd;
+margin-bottom:10px;
+}
+
+.review-form button{
+background:#ff385c;
+color:white;
+border:none;
+padding:10px 16px;
+border-radius:6px;
+cursor:pointer;
+}

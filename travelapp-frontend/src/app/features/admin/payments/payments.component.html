@@ -1,0 +1,31 @@
+<div class="payments-container">
+
+<h2>Payments</h2>
+
+<table class="payments-table">
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Booking</th>
+<th>Amount</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr *ngFor="let payment of payments">
+
+<td>{{payment.id}}</td>
+<td>{{payment.bookingId || payment.id}}</td>
+<td>₹ {{payment.totalAmount}}</td>
+<td>{{payment.status}}</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>

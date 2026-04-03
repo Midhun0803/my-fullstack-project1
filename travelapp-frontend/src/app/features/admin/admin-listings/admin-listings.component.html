@@ -1,0 +1,74 @@
+<div class="listings-container">
+
+<h2>All Listings</h2>
+
+<div class="tabs">
+
+<button
+(click)="changeTab('pending')"
+[class.active]="currentTab==='pending'">
+Pending
+</button>
+
+<button
+(click)="changeTab('approved')"
+[class.active]="currentTab==='approved'">
+Approved
+</button>
+
+<button
+(click)="changeTab('rejected')"
+[class.active]="currentTab==='rejected'">
+Rejected
+</button>
+
+</div>
+
+<div class="listing-grid">
+
+<div
+class="listing-card"
+*ngFor="let listing of filteredListings">
+
+<img [src]="'http://localhost:8080/uploads/' + listing.imageUrl">
+
+<div class="listing-info">
+
+<h3>{{listing.title}}</h3>
+
+<p>📍 {{listing.location}}</p>
+
+<p>Host: {{listing.hostName}}</p>
+
+<p>Email: {{listing.hostEmail}}</p>
+
+<p>₹ {{listing.pricePerNight}} / night</p>
+
+<div class="actions">
+
+<button
+*ngIf="currentTab==='pending'"
+(click)="approveListing(listing.id)">
+Approve
+</button>
+
+<button
+*ngIf="currentTab==='pending'"
+(click)="rejectListing(listing.id)">
+Reject
+</button>
+
+<button
+(click)="deleteListing(listing.id)">
+Delete
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>

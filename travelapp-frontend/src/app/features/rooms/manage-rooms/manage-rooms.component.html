@@ -1,0 +1,20 @@
+<h2>Manage Rooms</h2>
+
+<input placeholder="Room Type" [(ngModel)]="room.roomType">
+<input placeholder="Price" [(ngModel)]="room.price">
+<input placeholder="Total Rooms" [(ngModel)]="room.totalRooms">
+<input placeholder="Available Rooms" [(ngModel)]="room.availableRooms">
+
+<button (click)="addRoom()">Add Room</button>
+
+<hr>
+
+<div *ngFor="let r of rooms">
+
+<h4>{{r.roomType}}</h4>
+
+Price: ₹{{r.price}}
+
+Available: {{r.availableRooms}}
+
+</div>

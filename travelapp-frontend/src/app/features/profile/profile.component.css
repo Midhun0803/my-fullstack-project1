@@ -1,0 +1,23 @@
+.profile-container{
+max-width:400px;
+margin:auto;
+padding:20px;
+border:1px solid #eee;
+border-radius:10px;
+background:white;
+}
+
+.profile-container input{
+width:100%;
+padding:8px;
+margin-bottom:10px;
+}
+
+.profile-container button{
+background:#ff385c;
+color:white;
+border:none;
+padding:10px;
+border-radius:6px;
+cursor:pointer;
+}

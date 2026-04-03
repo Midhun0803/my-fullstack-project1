@@ -1,0 +1,36 @@
+<h2>Transactions</h2>
+
+<table class="transactions-table">
+
+<thead>
+<tr>
+<th>ID</th>
+<th>User</th>
+<th>Hotel</th>
+<th>Amount</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr *ngFor="let t of transactions">
+
+<td>{{t.id}}</td>
+
+<td>{{t.userName}}</td>
+
+<td>{{t.hotelTitle}}</td>
+
+<td>₹ {{t.amount}}</td>
+
+<td>
+<span class="status success" *ngIf="t.status==='SUCCESS'">SUCCESS</span>
+<span class="status failed" *ngIf="t.status==='FAILED'">FAILED</span>
+</td>
+
+</tr>
+
+</tbody>
+
+</table>

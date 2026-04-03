@@ -1,0 +1,40 @@
+<div class="host-dashboard">
+
+<h2>Host Dashboard</h2>
+
+<div class="stats-grid">
+
+<div class="card">
+<h3>Total Listings</h3>
+<p>{{dashboard.totalListings}}</p>
+</div>
+
+<div class="card">
+<h3>Total Bookings</h3>
+<p>{{dashboard.totalBookings}}</p>
+</div>
+
+<div class="card">
+<h3>Pending Bookings</h3>
+<p>{{dashboard.pendingBookings}}</p>
+</div>
+
+<div class="card">
+<h3>Total Revenue</h3>
+<p>₹{{dashboard.totalRevenue}}</p>
+</div>
+
+</div>
+
+<div class="quick-actions">
+
+<h3>Quick Actions</h3>
+
+<button routerLink="/create-listing">Create Listing</button>
+
+<button routerLink="/host-bookings">View Bookings</button>
+
+<button routerLink="/listings">My Listings</button>
+
+</div>
+</div>

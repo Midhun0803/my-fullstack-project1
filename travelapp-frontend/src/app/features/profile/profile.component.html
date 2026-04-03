@@ -1,0 +1,16 @@
+<div class="profile-container">
+
+<h2>My Profile</h2>
+
+<label>Name</label>
+<input [(ngModel)]="profile.name">
+
+<label>Email</label>
+<input [(ngModel)]="profile.email" disabled>
+
+<label>Phone</label>
+<input [(ngModel)]="profile.phone">
+
+<button (click)="update()">Update Profile</button>
+
+</div>

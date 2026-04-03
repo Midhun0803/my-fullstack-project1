@@ -1,0 +1,71 @@
+<div class="listings-container">
+
+<h2>My Listings</h2>
+
+<div *ngIf="loading">Loading listings...</div>
+
+<div class="listing-grid">
+
+<div class="listing-card" *ngFor="let listing of listings">
+
+<img [src]="'http://localhost:8080/uploads/' + listing.imageUrl">
+
+<div class="listing-info">
+
+<h3>{{listing.title}}</h3>
+
+<p>📍 {{listing.location}}</p>
+
+<p>{{listing.description}}</p>
+
+<!-- STATUS DISPLAY -->
+<p class="status">
+
+<span *ngIf="listing.status === 'PENDING'" style="color:orange;">
+⏳ Waiting for admin approval
+</span>
+
+<span *ngIf="listing.status === 'APPROVED'" style="color:green;">
+✔ Approved
+</span>
+
+<span *ngIf="listing.status === 'REJECTED'" style="color:red;">
+❌ Rejected
+</span>
+
+</p>
+
+<!-- REJECTION REASON -->
+<div *ngIf="listing.status === 'REJECTED'" class="rejection-box">
+
+<p><strong>Reason:</strong> {{listing.rejectionReason}}</p>
+
+<p>Please edit the listing and resubmit for approval.</p>
+
+</div>
+
+<div class="price-row">
+
+<span class="price">₹ {{listing.pricePerNight}} / night</span>
+
+<div class="actions">
+
+<button class="edit-btn" (click)="editListing(listing.id)">
+Edit
+</button>
+
+<button class="delete-btn" (click)="deleteListing(listing.id)">
+Delete
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>

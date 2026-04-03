@@ -1,0 +1,64 @@
+<nav class="navbar">
+
+  <div class="logo">
+    <a routerLink="/">StayFinder</a>
+  </div>
+
+  <div class="links">
+
+    <a routerLink="/">Home</a>
+
+    <a routerLink="/login" *ngIf="!isLoggedIn()">Login</a>
+    <a routerLink="/register" *ngIf="!isLoggedIn()">Register</a>
+
+    <!-- HOST LINKS -->
+
+    <a routerLink="/create-listing" *ngIf="getRole() === 'HOST'">
+      Create Listing
+    </a>
+
+    <a routerLink="/listings" *ngIf="getRole() === 'HOST'">
+      My Listings
+    </a>
+
+    <a routerLink="/host-dashboard" *ngIf="getRole() === 'HOST'">
+      Host Dashboard
+    </a>
+
+    <a routerLink="/host-bookings" *ngIf="getRole() === 'HOST'">
+      Host Bookings
+    </a>
+
+    <a routerLink="/host-profile" *ngIf="getRole() === 'HOST'">
+  Host Profile
+</a>
+
+    <!-- USER LINKS -->
+
+<!-- USER LINKS -->
+
+<a routerLink="/profile" *ngIf="getRole() === 'USER'">
+  Profile
+</a>
+
+<a routerLink="/my-bookings" *ngIf="getRole() === 'USER'">
+  My Bookings
+</a>
+
+<a routerLink="/favorites" *ngIf="getRole() === 'USER'">
+❤️ Favorites
+</a>
+
+    <!-- ADMIN -->
+
+    <a routerLink="/admin" *ngIf="getRole() === 'ADMIN'">
+      Admin
+    </a>
+
+    <button (click)="logout()" *ngIf="isLoggedIn()">
+      Logout
+    </button>
+
+  </div>
+
+</nav>

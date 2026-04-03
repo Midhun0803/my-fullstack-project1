@@ -1,0 +1,39 @@
+.transactions-table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+background:white;
+border-radius:10px;
+overflow:hidden;
+}
+
+.transactions-table th{
+background:#1e2b4a;
+color:white;
+padding:12px;
+text-align:left;
+}
+
+.transactions-table td{
+padding:10px;
+border-bottom:1px solid #eee;
+}
+
+.transactions-table tr:hover{
+background:#f6f8fc;
+}
+
+.status{
+padding:5px 10px;
+border-radius:5px;
+font-size:12px;
+color:white;
+}
+
+.success{
+background:#28a745;
+}
+
+.failed{
+background:#dc3545;
+}

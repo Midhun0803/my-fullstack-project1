@@ -1,0 +1,46 @@
+<div class="admin-container">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <h2>✈ StayFinder</h2>
+
+    <ul>
+
+      <li routerLink="/admin/dashboard" routerLinkActive="active">
+        🏠 Dashboard
+      </li>
+
+      <li routerLink="/admin/users" routerLinkActive="active">
+        👥 Users
+      </li>
+
+      <li routerLink="/admin/hosts" routerLinkActive="active">
+        🧑‍💼 Hosts
+      </li>
+
+      <li routerLink="/admin/listings" routerLinkActive="active">
+        🏨 Listings
+      </li>
+
+      <li routerLink="/admin/bookings" routerLinkActive="active">
+        📅 Bookings
+      </li>
+
+      <li routerLink="/admin/transactions" routerLinkActive="active">
+        💳 Transactions
+      </li>
+
+
+    </ul>
+
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+
+    <router-outlet></router-outlet>
+
+  </div>
+
+</div>

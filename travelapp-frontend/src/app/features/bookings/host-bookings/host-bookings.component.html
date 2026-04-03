@@ -1,0 +1,51 @@
+<div class="booking-card" *ngFor="let booking of bookings">
+
+<img class="hotel-img"
+[src]="'http://localhost:8080/uploads/' + booking.image">
+
+<div class="booking-info">
+
+<h3>{{booking.listingTitle | titlecase}}</h3>
+
+<p>
+<strong>Check-in:</strong>
+{{booking.checkIn | date:'dd MMM yyyy'}}
+</p>
+
+<p>
+<strong>Check-out:</strong>
+{{booking.checkOut | date:'dd MMM yyyy'}}
+</p>
+
+<p class="price">
+{{booking.totalPrice | currency:'INR'}}
+</p>
+
+<p>
+Status:
+<span class="status" [ngClass]="booking.status">
+{{booking.status}}
+</span>
+</p>
+
+<div class="buttons">
+
+<button
+class="confirm-btn"
+*ngIf="booking.status === 'PENDING'"
+(click)="confirmBooking(booking.id)">
+Confirm
+</button>
+
+<button
+class="cancel-btn"
+*ngIf="booking.status !== 'CANCELLED'"
+(click)="cancelBooking(booking.id)">
+Cancel
+</button>
+
+</div>
+
+</div>
+
+</div>

@@ -1,0 +1,115 @@
+<div class="home-container">
+
+<h2 class="page-title">Explore Listings</h2>
+
+<div *ngIf="loading">Loading listings...</div>
+
+<!-- SEARCH BAR -->
+
+<div class="search-box">
+
+<input
+type="text"
+placeholder="Search by location"
+[(ngModel)]="searchLocation">
+
+<button (click)="searchListings()">
+Search
+</button>
+
+</div>
+
+
+<!-- FILTER PANEL -->
+
+<div class="filter-panel">
+
+<label>
+<input type="checkbox" [(ngModel)]="filters.wifi">
+WiFi
+</label>
+
+<label>
+<input type="checkbox" [(ngModel)]="filters.ac">
+AC
+</label>
+
+<label>
+<input type="checkbox" [(ngModel)]="filters.pool">
+Pool
+</label>
+
+<label>
+<input type="checkbox" [(ngModel)]="filters.parking">
+Parking
+</label>
+
+<input
+type="number"
+placeholder="Max Price"
+[(ngModel)]="filters.maxPrice">
+
+<button (click)="applyFilters()">
+Apply Filters
+</button>
+
+</div>
+
+
+<!-- LISTINGS GRID -->
+
+<div class="listing-grid" *ngIf="!loading">
+
+<div
+class="listing-card"
+*ngFor="let listing of listings"
+(click)="openListing(listing.id)">
+
+<!-- FAVORITE BUTTON -->
+
+<button
+class="favorite-btn"
+(click)="toggleFavorite(listing.id,$event)">
+
+<span *ngIf="favoriteIds.includes(listing.id)">❤️</span>
+<span *ngIf="!favoriteIds.includes(listing.id)">🤍</span>
+
+</button>
+
+
+<!-- LISTING IMAGE -->
+
+<img
+[src]="listing.imageUrl?.startsWith('http')
+? listing.imageUrl
+: imageBaseUrl + listing.imageUrl"
+alt="Listing Image">
+
+
+<div class="card-content">
+
+<div class="top-row">
+
+<span class="location">
+📍 {{listing.location}}
+</span>
+
+<span class="rating">
+⭐ {{reviews[listing.id] && reviews[listing.id].length ? reviews[listing.id][0].rating : 'New'}}
+</span>
+
+</div>
+
+<h3>{{listing.title}}</h3>
+
+<p class="price">
+₹ {{listing.pricePerNight}} / night
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>

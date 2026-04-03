@@ -1,0 +1,24 @@
+.hosts-table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+background:white;
+border-radius:10px;
+overflow:hidden;
+}
+
+.hosts-table th{
+background:#1e2b4a;
+color:white;
+padding:12px;
+text-align:left;
+}
+
+.hosts-table td{
+padding:10px;
+border-bottom:1px solid #eee;
+}
+
+.hosts-table tr:hover{
+background:#f5f7fb;
+}

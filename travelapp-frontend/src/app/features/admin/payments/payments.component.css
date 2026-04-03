@@ -1,0 +1,35 @@
+.payments-container{
+padding:30px;
+background:#f1f5f9;
+min-height:100vh;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+.payments-container h2{
+margin-bottom:20px;
+}
+
+.payments-table{
+width:100%;
+border-collapse:collapse;
+background:white;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.payments-table th{
+background:#f8fafc;
+padding:12px;
+text-align:left;
+border-bottom:2px solid #e2e8f0;
+}
+
+.payments-table td{
+padding:12px;
+border-bottom:1px solid #e5e7eb;
+}
+
+.payments-table tr:hover{
+background:#f9fafb;
+}

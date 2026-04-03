@@ -1,0 +1,56 @@
+<div class="users-container">
+
+<h2>Users</h2>
+
+<table class="users-table">
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Role</th>
+<th>Status</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr *ngFor="let user of users">
+
+<td>{{user.id}}</td>
+<td>{{user.name}}</td>
+<td>{{user.email}}</td>
+<td>{{user.role}}</td>
+
+<td>
+<span *ngIf="!user.blocked" style="color:green;">Active</span>
+<span *ngIf="user.blocked" style="color:red;">Blocked</span>
+</td>
+
+<td>
+
+<button
+*ngIf="!user.blocked"
+(click)="blockUser(user.id)"
+style="background:red;color:white;">
+Block
+</button>
+
+<button
+*ngIf="user.blocked"
+(click)="unblockUser(user.id)"
+style="background:green;color:white;">
+Unblock
+</button>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>

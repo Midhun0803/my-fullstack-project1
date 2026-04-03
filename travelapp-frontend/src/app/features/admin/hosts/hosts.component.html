@@ -1,0 +1,27 @@
+<h2>Hosts</h2>
+
+<table class="hosts-table">
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Blocked</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr *ngFor="let host of hosts">
+
+<td>{{host.id}}</td>
+<td>{{host.name}}</td>
+<td>{{host.email}}</td>
+<td>{{host.blocked ? 'Yes' : 'No'}}</td>
+
+</tr>
+
+</tbody>
+
+</table>

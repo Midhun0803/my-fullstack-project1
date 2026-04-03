@@ -1,0 +1,36 @@
+.users-container{
+padding:30px;
+background:#f1f5f9;
+min-height:100vh;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+.users-container h2{
+margin-bottom:20px;
+color:#333;
+}
+
+.users-table{
+width:100%;
+border-collapse:collapse;
+background:white;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.users-table th{
+background:#f8fafc;
+padding:12px;
+text-align:left;
+border-bottom:2px solid #e2e8f0;
+}
+
+.users-table td{
+padding:12px;
+border-bottom:1px solid #e5e7eb;
+}
+
+.users-table tr:hover{
+background:#f9fafb;
+}

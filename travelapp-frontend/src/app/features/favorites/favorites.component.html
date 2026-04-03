@@ -1,0 +1,47 @@
+<div class="favorites-container">
+
+<h2>My Favorite Hotels ❤️</h2>
+
+<div *ngIf="favorites.length === 0">
+No favorites yet
+</div>
+
+<div class="listing-grid">
+
+<div
+class="listing-card"
+*ngFor="let fav of favorites"
+(click)="openListing(fav.listing.id)">
+
+<button
+class="favorite-btn"
+(click)="removeFavorite(fav.listing.id); $event.stopPropagation()">
+
+❤️
+
+</button>
+
+<img
+[src]="fav.listing.imageUrl.startsWith('http')
+? fav.listing.imageUrl
+: 'http://localhost:8080/uploads/' + fav.listing.imageUrl">
+
+<div class="card-content">
+
+<p class="location">
+📍 {{fav.listing.location}}
+</p>
+
+<h3>{{fav.listing.title}}</h3>
+
+<p class="price">
+₹ {{fav.listing.pricePerNight}} / night
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
